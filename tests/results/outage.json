@@ -1,0 +1,13 @@
+{
+  "cases": 5,
+  "registry_http_during_outage": 200,
+  "queue_depth_during_outage": 5,
+  "statuses_after_70s": {
+    "delayed": 5
+  },
+  "outage_s": 77.3,
+  "recovered_in_s": 4.9,
+  "recovered_from_restart_s": 4.9,
+  "recommended_after_recovery": 5,
+  "at": "2026-12-17T04:44:46"
+}

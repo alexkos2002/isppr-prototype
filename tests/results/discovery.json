@@ -1,0 +1,16 @@
+{
+  "ip_before": "172.18.0.9",
+  "ip_after": "172.18.0.6",
+  "requests": 487,
+  "codes": {
+    "200": 466,
+    "502": 21
+  },
+  "recreated_at_s": 11.2,
+  "errors_window_s": [
+    10.32,
+    12.36
+  ],
+  "first_200_after_recreate_s": 12.46,
+  "at": "2026-12-17T04:52:52"
+}

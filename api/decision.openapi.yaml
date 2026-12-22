@@ -1,0 +1,178 @@
+openapi: 3.1.0
+info:
+  title: decision
+  version: 1.0.0
+  description: Сервіс decision ІСППР «Сторонні тіла серця». Згенеровано з коду FastAPI.
+paths:
+  /api/v1/decision/recommendations:
+    get:
+      summary: List Recs
+      operationId: list_recs_api_v1_decision_recommendations_get
+      parameters:
+      - name: case_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Case Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/decision/recommendations/{rid}:
+    get:
+      summary: Get Rec
+      operationId: get_rec_api_v1_decision_recommendations__rid__get
+      parameters:
+      - name: rid
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Rid
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/decision/recommendations/{rid}/review:
+    post:
+      summary: Рішення лікаря щодо рекомендації
+      description: 'Оркестрована сага: (1) зарезервувати рішення локально, (2) записати висновок
+
+        у registry з повторними спробами, (3) зафіксувати або компенсувати.'
+      operationId: review_api_v1_decision_recommendations__rid__review_post
+      parameters:
+      - name: rid
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Rid
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '404':
+          description: Рекомендацію не знайдено
+        '409':
+          description: Рекомендація в стані confirming
+        '503':
+          description: Висновок не записано в registry, рішення компенсовано
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    ReviewIn:
+      properties:
+        action:
+          type: string
+          enum:
+          - accept
+          - override
+          title: Action
+        tactic:
+          anyOf:
+          - type: string
+            enum:
+            - emergency_surgery
+            - urgent_removal
+            - planned_removal
+            - observation
+            - no_cardiac_fb
+          - type: 'null'
+          title: Tactic
+          description: Обов'язкова для override
+        comment:
+          type: string
+          title: Comment
+          default: ''
+      type: object
+      required:
+      - action
+      title: ReviewIn
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

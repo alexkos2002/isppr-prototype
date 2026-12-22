@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/isppr-prototype
+plugins: anyio-4.15.1
+collecting ... collected 14 items
+
+tests/test_system.py::test_login_and_me PASSED                           [  7%]
+tests/test_system.py::test_bad_password_and_missing_token PASSED         [ 14%]
+tests/test_system.py::test_role_check_intern_cannot_import PASSED        [ 21%]
+tests/test_system.py::test_internal_paths_are_not_published PASSED       [ 28%]
+tests/test_system.py::test_import_is_idempotent PASSED                   [ 35%]
+tests/test_system.py::test_unknown_study_404 PASSED                      [ 42%]
+tests/test_system.py::test_anonymization_and_tenant_isolation PASSED     [ 50%]
+tests/test_system.py::test_tactic_by_location[cavity-urgent_removal] PASSED [ 57%]
+tests/test_system.py::test_tactic_by_location[extracardiac-no_cardiac_fb] PASSED [ 64%]
+tests/test_system.py::test_no_foreign_body PASSED                        [ 71%]
+tests/test_system.py::test_effusion_raises_tamponade_risk PASSED         [ 78%]
+tests/test_system.py::test_end_to_end_case_lifecycle PASSED              [ 85%]
+tests/test_system.py::test_override_requires_valid_tactic PASSED         [ 92%]
+tests/test_system.py::test_synthesis_feeds_education PASSED              [100%]
+
+============================= 14 passed in 16.70s ==============================

@@ -1,0 +1,280 @@
+openapi: 3.1.0
+info:
+  title: registry
+  version: 1.0.0
+  description: Сервіс registry ІСППР «Сторонні тіла серця». Згенеровано з коду FastAPI.
+paths:
+  /api/v1/registry/pacs/studies:
+    get:
+      summary: Pacs Studies
+      operationId: pacs_studies_api_v1_registry_pacs_studies_get
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/registry/cases:
+    post:
+      summary: Import Case
+      operationId: import_case_api_v1_registry_cases_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImportIn'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      summary: List Cases
+      operationId: list_cases_api_v1_registry_cases_get
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/registry/cases/{case_id}:
+    get:
+      summary: Get Case
+      operationId: get_case_api_v1_registry_cases__case_id__get
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Case Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/registry/cases/{case_id}/events:
+    get:
+      summary: Case Events
+      operationId: case_events_api_v1_registry_cases__case_id__events_get
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Case Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/registry/cases/{case_id}/preview:
+    get:
+      summary: Preview
+      operationId: preview_api_v1_registry_cases__case_id__preview_get
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Case Id
+      - name: token
+        in: query
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Token
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/registry/internal/cases/{case_id}/conclusion:
+    put:
+      summary: Put Conclusion
+      operationId: put_conclusion_api_v1_registry_internal_cases__case_id__conclusion_put
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Case Id
+      - name: x-internal-token
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: X-Internal-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConclusionIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    ConclusionIn:
+      properties:
+        recommendation_id:
+          type: string
+          title: Recommendation Id
+        tactic:
+          type: string
+          title: Tactic
+        action:
+          type: string
+          title: Action
+        decided_by:
+          type: string
+          title: Decided By
+        comment:
+          type: string
+          title: Comment
+          default: ''
+      type: object
+      required:
+      - recommendation_id
+      - tactic
+      - action
+      - decided_by
+      title: ConclusionIn
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    ImportIn:
+      properties:
+        study_uid:
+          type: string
+          title: Study Uid
+      type: object
+      required:
+      - study_uid
+      title: ImportIn
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

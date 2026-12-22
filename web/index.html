@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ІСППР «Сторонні тіла серця»</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form id="loginForm" class="card">
+    <h1>ІСППР «Сторонні тіла серця»</h1>
+    <p class="muted">Прототип ЛР3 · демонстраційні дані</p>
+    <label>Користувач <input name="username" value="rad1"></label>
+    <label>Пароль <input name="password" type="password" value="demo"></label>
+    <button class="primary">Увійти</button>
+    <p id="loginErr" class="err"></p>
+  </form>
+</div>
+<div id="app" class="layout hidden">
+  <aside>
+    <div class="brand"><span class="logo">♥</span> ІСППР</div>
+    <div class="who" id="who"></div>
+    <nav>
+      <a data-view="cases" class="active">Кейси</a>
+      <a data-view="pacs">Імпорт з PACS</a>
+      <a data-view="education">Навчання</a>
+      <a data-view="synthesis">Синтез КТ</a>
+    </nav>
+    <button id="logout" class="ghost">Вийти</button>
+  </aside>
+  <main>
+    <section id="view-cases">
+      <header class="bar"><h2>Кейси установи</h2><button id="refresh" class="ghost">Оновити</button></header>
+      <div class="split">
+        <div class="card list"><table id="caseTable"><thead><tr><th>Кейс</th><th>Статус</th><th>Тіл</th><th>Час, с</th></tr></thead><tbody></tbody></table></div>
+        <div class="card detail" id="caseDetail"><p class="muted">Оберіть кейс зі списку</p></div>
+      </div>
+    </section>
+    <section id="view-pacs" class="hidden">
+      <header class="bar"><h2>Дослідження в PACS госпіталю</h2></header>
+      <div class="card"><table id="pacsTable"><thead><tr><th>Пацієнт</th><th>Дата</th><th>Опис</th><th></th></tr></thead><tbody></tbody></table>
+      <p class="muted small">Персональні дані відображаються лише тут; у реєстр потрапляє псевдонімізований кейс.</p></div>
+    </section>
+    <section id="view-education" class="hidden">
+      <header class="bar"><h2>Навчальні кейси</h2></header>
+      <div class="grid" id="eduGrid"></div>
+    </section>
+    <section id="view-synthesis" class="hidden">
+      <header class="bar"><h2>Генерація синтетичних КТ</h2></header>
+      <div class="card"><label>Кількість <input id="synCount" type="number" value="4" min="1" max="50"></label>
+      <button id="synRun" class="primary">Запустити</button><pre id="synOut" class="small"></pre></div>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

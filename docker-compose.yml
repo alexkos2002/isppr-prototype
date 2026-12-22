@@ -1,0 +1,73 @@
+name: isppr
+x-svc: &svc
+  build: ./services
+  image: isppr/service:1.0
+  restart: unless-stopped
+  depends_on: [postgres, rabbitmq, s3]
+  environment: &env
+    JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+    INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-internal}
+    AMQP_URL: amqp://isppr:isppr@rabbitmq:5672/%2F
+    S3_ENDPOINT: s3:9000
+    S3_ACCESS: isppr
+    S3_SECRET: isppr-secret
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    ports: ["8080:8080"]
+    environment: { RESOLVER: 127.0.0.11, SERVICE_SUFFIX: "" }
+    volumes:
+      - ./deploy/nginx:/etc/nginx/templates:ro
+      - ./web:/usr/share/nginx/html:ro
+    depends_on: [identity, registry, decision]
+
+  identity:
+    <<: *svc
+    environment: { <<: *env, SERVICE_NAME: identity, PORT: 8001,
+                   DATABASE_URL: "postgresql+psycopg://identity:identity@postgres:5432/isppr" }
+  registry:
+    <<: *svc
+    environment: { <<: *env, SERVICE_NAME: registry, PORT: 8002, PACS_URL: "http://pacs-sim:8104",
+                   ANALYSIS_DEADLINE_S: 60, PSEUDO_KEY: "${PSEUDO_KEY:-pseudo-key}",
+                   DATABASE_URL: "postgresql+psycopg://registry:registry@postgres:5432/isppr" }
+  analysis:
+    <<: *svc
+    environment: { <<: *env, SERVICE_NAME: analysis, PORT: 8003 }
+  decision:
+    <<: *svc
+    environment: { <<: *env, SERVICE_NAME: decision, PORT: 8004, REGISTRY_URL: "http://registry:8002",
+                   DATABASE_URL: "postgresql+psycopg://decision:decision@postgres:5432/isppr" }
+  synthesis:
+    <<: *svc
+    environment: { <<: *env, SERVICE_NAME: synthesis, PORT: 8005,
+                   DATABASE_URL: "postgresql+psycopg://synthesis:synthesis@postgres:5432/isppr" }
+  education:
+    <<: *svc
+    environment: { <<: *env, SERVICE_NAME: education, PORT: 8006,
+                   DATABASE_URL: "postgresql+psycopg://education:education@postgres:5432/isppr" }
+  pacs-sim:
+    <<: *svc
+    depends_on: []
+    environment: { SERVICE_NAME: pacs-sim, SERVICE_DIR: pacs_sim, PORT: 8104 }
+    ports: ["127.0.0.1:8104:8104"]   # адміністративний доступ лише для тестів (створення досліджень, еталон)
+
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: isppr, POSTGRES_PASSWORD: postgres }
+    volumes: [ "./deploy/postgres:/docker-entrypoint-initdb.d:ro", "pgdata:/var/lib/postgresql/data" ]
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment: { RABBITMQ_DEFAULT_USER: isppr, RABBITMQ_DEFAULT_PASS: isppr }
+    ports: ["15672:15672"]
+    volumes: [ "mqdata:/var/lib/rabbitmq" ]
+  s3:   # S3-сумісне об'єктне сховище RustFS
+    image: rustfs/rustfs:1.0.7
+    environment: { RUSTFS_ACCESS_KEY: isppr, RUSTFS_SECRET_KEY: isppr-secret }
+    volumes: [ "s3data:/data" ]
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes: [ "./deploy/prometheus:/etc/prometheus:ro" ]
+    ports: ["9090:9090"]
+
+volumes: { pgdata: {}, mqdata: {}, s3data: {} }

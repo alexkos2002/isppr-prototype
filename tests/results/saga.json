@@ -1,0 +1,10 @@
+{
+  "first_status": 503,
+  "first_detail": "conclusion not stored, decision rolled back (registry unavailable: ConnectError)",
+  "first_duration_s": 3.05,
+  "recommendation_after_compensation": "awaiting_review",
+  "second_status": 200,
+  "second_state": "approved",
+  "case_status": "concluded",
+  "at": "2026-12-17T04:43:21"
+}

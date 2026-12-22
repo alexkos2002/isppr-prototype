@@ -1,0 +1,133 @@
+openapi: 3.1.0
+info:
+  title: synthesis
+  version: 1.0.0
+  description: Сервіс synthesis ІСППР «Сторонні тіла серця». Згенеровано з коду FastAPI.
+paths:
+  /api/v1/synthesis/jobs:
+    post:
+      summary: Create Job
+      operationId: create_job_api_v1_synthesis_jobs_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobIn'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/synthesis/jobs/{job_id}:
+    get:
+      summary: Get Job
+      operationId: get_job_api_v1_synthesis_jobs__job_id__get
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Job Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    JobIn:
+      properties:
+        count:
+          type: integer
+          maximum: 50.0
+          minimum: 1.0
+          title: Count
+          default: 4
+        locations:
+          items:
+            type: string
+          type: array
+          title: Locations
+          default:
+          - myocardium
+          - cavity
+          - pericardium
+          - extracardiac
+        photons:
+          type: number
+          maximum: 10000000.0
+          minimum: 1000.0
+          title: Photons
+          default: 100000.0
+        seed:
+          type: integer
+          title: Seed
+          default: 1000
+      type: object
+      title: JobIn
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

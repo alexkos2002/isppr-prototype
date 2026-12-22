@@ -1,0 +1,219 @@
+{
+  "n": 20,
+  "median_s": 0.75,
+  "p95_s": 0.76,
+  "max_s": 0.78,
+  "median_infer_ms": 497.0,
+  "median_loc_error_mm": 0.12000000000000001,
+  "confusion": {
+    "cavity->cavity": 5,
+    "extracardiac->extracardiac": 5,
+    "myocardium->myocardium": 4,
+    "myocardium->pericardium": 1,
+    "pericardium->myocardium": 3,
+    "pericardium->pericardium": 2
+  },
+  "rows": [
+    {
+      "truth": "cavity",
+      "pred": "cavity",
+      "tactic": "urgent_removal",
+      "latency_s": 0.75,
+      "to_segmentation_s": 0.557,
+      "to_recommendation_s": 0.747,
+      "infer_ms": 496,
+      "loc_error_mm": 0.2
+    },
+    {
+      "truth": "myocardium",
+      "pred": "myocardium",
+      "tactic": "planned_removal",
+      "latency_s": 0.75,
+      "to_segmentation_s": 0.55,
+      "to_recommendation_s": 0.748,
+      "infer_ms": 498,
+      "loc_error_mm": 0.32
+    },
+    {
+      "truth": "pericardium",
+      "pred": "myocardium",
+      "tactic": "planned_removal",
+      "latency_s": 0.75,
+      "to_segmentation_s": 0.56,
+      "to_recommendation_s": 0.753,
+      "infer_ms": 509,
+      "loc_error_mm": 0.36
+    },
+    {
+      "truth": "extracardiac",
+      "pred": "extracardiac",
+      "tactic": "no_cardiac_fb",
+      "latency_s": 0.78,
+      "to_segmentation_s": 0.572,
+      "to_recommendation_s": 0.785,
+      "infer_ms": 511,
+      "loc_error_mm": 0.0
+    },
+    {
+      "truth": "cavity",
+      "pred": "cavity",
+      "tactic": "urgent_removal",
+      "latency_s": 0.74,
+      "to_segmentation_s": 0.546,
+      "to_recommendation_s": 0.741,
+      "infer_ms": 497,
+      "loc_error_mm": 0.2
+    },
+    {
+      "truth": "myocardium",
+      "pred": "myocardium",
+      "tactic": "planned_removal",
+      "latency_s": 0.75,
+      "to_segmentation_s": 0.552,
+      "to_recommendation_s": 0.749,
+      "infer_ms": 493,
+      "loc_error_mm": 0.0
+    },
+    {
+      "truth": "pericardium",
+      "pred": "pericardium",
+      "tactic": "planned_removal",
+      "latency_s": 0.76,
+      "to_segmentation_s": 0.572,
+      "to_recommendation_s": 0.763,
+      "infer_ms": 520,
+      "loc_error_mm": 0.0
+    },
+    {
+      "truth": "extracardiac",
+      "pred": "extracardiac",
+      "tactic": "no_cardiac_fb",
+      "latency_s": 0.76,
+      "to_segmentation_s": 0.564,
+      "to_recommendation_s": 0.76,
+      "infer_ms": 507,
+      "loc_error_mm": 0.22
+    },
+    {
+      "truth": "cavity",
+      "pred": "cavity",
+      "tactic": "urgent_removal",
+      "latency_s": 0.75,
+      "to_segmentation_s": 0.551,
+      "to_recommendation_s": 0.746,
+      "infer_ms": 501,
+      "loc_error_mm": 0.0
+    },
+    {
+      "truth": "myocardium",
+      "pred": "myocardium",
+      "tactic": "planned_removal",
+      "latency_s": 0.74,
+      "to_segmentation_s": 0.551,
+      "to_recommendation_s": 0.744,
+      "infer_ms": 503,
+      "loc_error_mm": 0.14
+    },
+    {
+      "truth": "pericardium",
+      "pred": "pericardium",
+      "tactic": "planned_removal",
+      "latency_s": 0.75,
+      "to_segmentation_s": 0.545,
+      "to_recommendation_s": 0.753,
+      "infer_ms": 494,
+      "loc_error_mm": 0.14
+    },
+    {
+      "truth": "extracardiac",
+      "pred": "extracardiac",
+      "tactic": "no_cardiac_fb",
+      "latency_s": 0.71,
+      "to_segmentation_s": 0.543,
+      "to_recommendation_s": 0.714,
+      "infer_ms": 493,
+      "loc_error_mm": 0.22
+    },
+    {
+      "truth": "cavity",
+      "pred": "cavity",
+      "tactic": "urgent_removal",
+      "latency_s": 0.74,
+      "to_segmentation_s": 0.548,
+      "to_recommendation_s": 0.736,
+      "infer_ms": 501,
+      "loc_error_mm": 0.2
+    },
+    {
+      "truth": "myocardium",
+      "pred": "myocardium",
+      "tactic": "planned_removal",
+      "latency_s": 0.75,
+      "to_segmentation_s": 0.546,
+      "to_recommendation_s": 0.755,
+      "infer_ms": 497,
+      "loc_error_mm": 0.1
+    },
+    {
+      "truth": "pericardium",
+      "pred": "myocardium",
+      "tactic": "planned_removal",
+      "latency_s": 0.72,
+      "to_segmentation_s": 0.534,
+      "to_recommendation_s": 0.718,
+      "infer_ms": 480,
+      "loc_error_mm": 0.0
+    },
+    {
+      "truth": "extracardiac",
+      "pred": "extracardiac",
+      "tactic": "no_cardiac_fb",
+      "latency_s": 0.74,
+      "to_segmentation_s": 0.547,
+      "to_recommendation_s": 0.738,
+      "infer_ms": 499,
+      "loc_error_mm": 0.4
+    },
+    {
+      "truth": "cavity",
+      "pred": "cavity",
+      "tactic": "urgent_removal",
+      "latency_s": 0.71,
+      "to_segmentation_s": 0.529,
+      "to_recommendation_s": 0.71,
+      "infer_ms": 485,
+      "loc_error_mm": 0.0
+    },
+    {
+      "truth": "myocardium",
+      "pred": "pericardium",
+      "tactic": "planned_removal",
+      "latency_s": 0.71,
+      "to_segmentation_s": 0.53,
+      "to_recommendation_s": 0.71,
+      "infer_ms": 481,
+      "loc_error_mm": 0.0
+    },
+    {
+      "truth": "pericardium",
+      "pred": "myocardium",
+      "tactic": "planned_removal",
+      "latency_s": 0.73,
+      "to_segmentation_s": 0.535,
+      "to_recommendation_s": 0.729,
+      "infer_ms": 488,
+      "loc_error_mm": 0.0
+    },
+    {
+      "truth": "extracardiac",
+      "pred": "extracardiac",
+      "tactic": "no_cardiac_fb",
+      "latency_s": 0.75,
+      "to_segmentation_s": 0.554,
+      "to_recommendation_s": 0.745,
+      "infer_ms": 497,
+      "loc_error_mm": 0.0
+    }
+  ],
+  "at": "2026-12-17T04:43:03"
+}

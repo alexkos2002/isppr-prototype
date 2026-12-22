@@ -1,0 +1,36 @@
+{
+  "runs": [
+    {
+      "replicas": 4,
+      "decision_replicas": 2,
+      "jobs": 60,
+      "queue_before": 60,
+      "total_s": 19.9,
+      "throughput_per_min": 180.5,
+      "samples": [
+        {
+          "t_s": 1.5,
+          "queue": 57,
+          "done": 0
+        },
+        {
+          "t_s": 6.7,
+          "queue": 28,
+          "done": 14
+        },
+        {
+          "t_s": 12.6,
+          "queue": 3,
+          "done": 47
+        },
+        {
+          "t_s": 18.0,
+          "queue": 0,
+          "done": 60
+        }
+      ]
+    }
+  ],
+  "cpu_count": 4,
+  "at": "2026-12-17T04:49:36"
+}

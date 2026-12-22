@@ -1,0 +1,141 @@
+{
+  "runs": [
+    {
+      "replicas": 1,
+      "decision_replicas": 1,
+      "jobs": 60,
+      "queue_before": 60,
+      "total_s": 38.7,
+      "throughput_per_min": 93.0,
+      "samples": [
+        {
+          "t_s": 0.7,
+          "queue": 60,
+          "done": 0
+        },
+        {
+          "t_s": 4.8,
+          "queue": 52,
+          "done": 4
+        },
+        {
+          "t_s": 8.8,
+          "queue": 45,
+          "done": 12
+        },
+        {
+          "t_s": 12.9,
+          "queue": 37,
+          "done": 20
+        },
+        {
+          "t_s": 16.9,
+          "queue": 30,
+          "done": 27
+        },
+        {
+          "t_s": 20.9,
+          "queue": 23,
+          "done": 35
+        },
+        {
+          "t_s": 24.8,
+          "queue": 15,
+          "done": 42
+        },
+        {
+          "t_s": 28.8,
+          "queue": 8,
+          "done": 50
+        },
+        {
+          "t_s": 32.7,
+          "queue": 1,
+          "done": 58
+        },
+        {
+          "t_s": 36.8,
+          "queue": 0,
+          "done": 60
+        }
+      ]
+    },
+    {
+      "replicas": 2,
+      "decision_replicas": 1,
+      "jobs": 60,
+      "queue_before": 60,
+      "total_s": 23.6,
+      "throughput_per_min": 152.5,
+      "samples": [
+        {
+          "t_s": 0.7,
+          "queue": 59,
+          "done": 0
+        },
+        {
+          "t_s": 4.9,
+          "queue": 44,
+          "done": 8
+        },
+        {
+          "t_s": 9.2,
+          "queue": 29,
+          "done": 25
+        },
+        {
+          "t_s": 13.4,
+          "queue": 14,
+          "done": 41
+        },
+        {
+          "t_s": 17.5,
+          "queue": 0,
+          "done": 57
+        },
+        {
+          "t_s": 21.6,
+          "queue": 0,
+          "done": 60
+        }
+      ]
+    },
+    {
+      "replicas": 4,
+      "decision_replicas": 1,
+      "jobs": 60,
+      "queue_before": 60,
+      "total_s": 23.5,
+      "throughput_per_min": 153.4,
+      "samples": [
+        {
+          "t_s": 1.1,
+          "queue": 52,
+          "done": 0
+        },
+        {
+          "t_s": 6.9,
+          "queue": 24,
+          "done": 14
+        },
+        {
+          "t_s": 12.5,
+          "queue": 0,
+          "done": 35
+        },
+        {
+          "t_s": 17.3,
+          "queue": 0,
+          "done": 58
+        },
+        {
+          "t_s": 21.4,
+          "queue": 0,
+          "done": 60
+        }
+      ]
+    }
+  ],
+  "cpu_count": 4,
+  "at": "2026-12-17T04:48:28"
+}

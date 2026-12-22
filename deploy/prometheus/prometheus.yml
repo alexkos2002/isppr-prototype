@@ -1,0 +1,10 @@
+global: { scrape_interval: 5s }
+scrape_configs:
+  - job_name: isppr
+    dns_sd_configs:   # усі репліки сервісу за DNS-іменем
+      - { names: [identity],  type: A, port: 8001 }
+      - { names: [registry],  type: A, port: 8002 }
+      - { names: [analysis],  type: A, port: 8003 }
+      - { names: [decision],  type: A, port: 8004 }
+      - { names: [synthesis], type: A, port: 8005 }
+      - { names: [education], type: A, port: 8006 }
